@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Allow: /official.html
+Disallow: /api/
+
+Sitemap: /sitemap.xml

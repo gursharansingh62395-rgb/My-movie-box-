@@ -1,0 +1,10 @@
+{
+  "name": "My movie box",
+  "description": "My movie  box",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

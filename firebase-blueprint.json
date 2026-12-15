@@ -1,0 +1,304 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Trusted owner/main admin registry entry.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 200 },
+        "role": { "type": "string", "enum": ["owner", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    },
+    "UserPublicProfile": {
+      "title": "UserPublicProfile",
+      "description": "Non-PII user display profile and membership tier.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "maxLength": 80 },
+        "membershipPlan": { "type": "string", "enum": ["free", "monthly", "quarterly", "owner_unlimited"] },
+        "membershipStatus": { "type": "string", "enum": ["active", "expired", "none"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "membershipPlan", "membershipStatus", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII, security settings, and Story-to-Anime quota.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 200 },
+        "twoFactorEnabled": { "type": "boolean" },
+        "biometricEnrolled": { "type": "boolean" },
+        "storyFreeWordsUsed": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "twoFactorEnabled", "biometricEnrolled", "storyFreeWordsUsed", "updatedAt"]
+    },
+    "AuthorizedDevice": {
+      "title": "AuthorizedDevice",
+      "description": "User authorized device session record.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "deviceName": { "type": "string", "maxLength": 100 },
+        "platform": { "type": "string", "enum": ["android_phone", "android_tv", "web"] },
+        "trusted": { "type": "boolean" },
+        "revoked": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "deviceName", "platform", "trusted", "revoked", "createdAt", "updatedAt"]
+    },
+    "WatchlistItem": {
+      "title": "WatchlistItem",
+      "description": "User watchlist, favorite, and playback resume state.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "movieId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 160 },
+        "isFavorite": { "type": "boolean" },
+        "progressSeconds": { "type": "integer" },
+        "durationSeconds": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "movieId", "title", "isFavorite", "progressSeconds", "durationSeconds", "createdAt", "updatedAt"]
+    },
+    "MovieTitle": {
+      "title": "MovieTitle",
+      "description": "Approved movie, anime, or web series catalog item.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 1200 },
+        "category": { "type": "string", "enum": ["movies", "anime", "hindi_dubbed", "web_series"] },
+        "posterUrl": { "type": "string", "maxLength": 500 },
+        "bannerUrl": { "type": "string", "maxLength": 500 },
+        "streamUrl": { "type": "string", "maxLength": 500 },
+        "durationSeconds": { "type": "integer" },
+        "releaseYear": { "type": "integer" },
+        "isFeatured": { "type": "boolean" },
+        "isPopular": { "type": "boolean" },
+        "isLatest": { "type": "boolean" },
+        "viewsCount": { "type": "integer" },
+        "downloadsCount": { "type": "integer" },
+        "createdBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description", "category", "posterUrl", "streamUrl", "durationSeconds", "releaseYear", "viewsCount", "downloadsCount", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Catalog category managed by Admin.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 64 },
+        "slug": { "type": "string", "maxLength": 64, "pattern": "^[a-z0-9_\\-]+$" },
+        "sortOrder": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "slug", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "UploadRequest": {
+      "title": "UploadRequest",
+      "description": "Pending user movie or Story-to-Anime upload awaiting Owner review.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uploaderName": { "type": "string", "maxLength": 80 },
+        "title": { "type": "string", "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 1200 },
+        "category": { "type": "string", "enum": ["movies", "anime", "hindi_dubbed", "web_series"] },
+        "language": { "type": "string", "maxLength": 40 },
+        "durationLabel": { "type": "string", "maxLength": 24 },
+        "storyWordCount": { "type": "integer" },
+        "mediaUrl": { "type": "string", "maxLength": 500 },
+        "copyrightConfirmed": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "reviewNote": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "uploaderName", "title", "description", "category", "language", "durationLabel", "storyWordCount", "mediaUrl", "copyrightConfirmed", "status", "createdAt", "updatedAt"]
+    },
+    "TakedownReport": {
+      "title": "TakedownReport",
+      "description": "Copyright complaint or content takedown request.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "movieId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "movieTitle": { "type": "string", "maxLength": 160 },
+        "reason": { "type": "string", "maxLength": 600 },
+        "status": { "type": "string", "enum": ["open", "resolved", "dismissed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "movieId", "movieTitle", "reason", "status", "createdAt", "updatedAt"]
+    },
+    "MusicTrack": {
+      "title": "MusicTrack",
+      "description": "Licensed or user-owned audio track.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 120 },
+        "artist": { "type": "string", "maxLength": 100 },
+        "licenseType": { "type": "string", "enum": ["licensed_royalty_free", "user_owned"] },
+        "durationSeconds": { "type": "integer" },
+        "isPublic": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "artist", "licenseType", "durationSeconds", "isPublic", "createdAt", "updatedAt"]
+    },
+    "AppSettings": {
+      "title": "AppSettings",
+      "description": "Global platform configuration and membership pricing.",
+      "type": "object",
+      "properties": {
+        "monthlyPriceInr": { "type": "integer" },
+        "threeMonthPriceInr": { "type": "integer" },
+        "adMobEnabled": { "type": "boolean" },
+        "maintenanceMode": { "type": "boolean" },
+        "updatedBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["monthlyPriceInr", "threeMonthPriceInr", "adMobEnabled", "maintenanceMode", "updatedBy", "updatedAt"]
+    },
+    "ShadowCharacter": {
+      "title": "ShadowCharacter",
+      "description": "Owner-only SHADOW character persona preset.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 80 },
+        "species": { "type": "string", "enum": ["human", "animal", "fantasy", "robot"] },
+        "hair": { "type": "string", "maxLength": 100 },
+        "eyes": { "type": "string", "maxLength": 100 },
+        "outfit": { "type": "string", "maxLength": 120 },
+        "voiceStyle": { "type": "string", "maxLength": 80 },
+        "personality": { "type": "string", "maxLength": 300 },
+        "isActive": { "type": "boolean" },
+        "isOriginal": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "species", "hair", "eyes", "outfit", "voiceStyle", "personality", "isActive", "isOriginal", "createdAt", "updatedAt"]
+    },
+    "ShadowMemory": {
+      "title": "ShadowMemory",
+      "description": "Owner-only editable SHADOW memory entry.",
+      "type": "object",
+      "properties": {
+        "category": { "type": "string", "enum": ["preference", "context", "character", "music", "management"] },
+        "title": { "type": "string", "maxLength": 120 },
+        "content": { "type": "string", "maxLength": 1000 },
+        "pinned": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["category", "title", "content", "pinned", "createdAt", "updatedAt"]
+    },
+    "ShadowFunction": {
+      "title": "ShadowFunction",
+      "description": "Owner-only expandable SHADOW function awaiting code review and approval.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 400 },
+        "proposedCode": { "type": "string", "maxLength": 4000 },
+        "testStatus": { "type": "string", "enum": ["untested", "passed", "failed"] },
+        "approvalStatus": { "type": "string", "enum": ["draft", "approved", "rejected"] },
+        "enabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "description", "proposedCode", "testStatus", "approvalStatus", "enabled", "createdAt", "updatedAt"]
+    },
+    "SecurityEvent": {
+      "title": "SecurityEvent",
+      "description": "Ten-layer security audit and anomaly log entry.",
+      "type": "object",
+      "properties": {
+        "layer": { "type": "string", "maxLength": 40 },
+        "severity": { "type": "string", "enum": ["info", "warning", "critical"] },
+        "summary": { "type": "string", "maxLength": 300 },
+        "actorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "blocked": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["layer", "severity", "summary", "actorId", "blocked", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Owner and main admin role documents."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublicProfile" },
+      "description": "Non-PII public user profile and subscription status."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Private PII and Story-to-Anime quota isolated by owner."
+    },
+    "/users/{userId}/devices/{deviceId}": {
+      "schema": { "$ref": "#/entities/AuthorizedDevice" },
+      "description": "Authorized device list per user."
+    },
+    "/users/{userId}/watchlist/{movieId}": {
+      "schema": { "$ref": "#/entities/WatchlistItem" },
+      "description": "User watchlist, favorites, and resume progress."
+    },
+    "/movies/{movieId}": {
+      "schema": { "$ref": "#/entities/MovieTitle" },
+      "description": "Public approved streaming catalog."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Streaming categories."
+    },
+    "/uploadRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/UploadRequest" },
+      "description": "User uploads pending admin moderation."
+    },
+    "/takedowns/{reportId}": {
+      "schema": { "$ref": "#/entities/TakedownReport" },
+      "description": "Copyright takedown reports."
+    },
+    "/musicTracks/{trackId}": {
+      "schema": { "$ref": "#/entities/MusicTrack" },
+      "description": "Licensed and user-owned music tracks."
+    },
+    "/appSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/AppSettings" },
+      "description": "Membership pricing and global configuration."
+    },
+    "/shadowCharacters/{charId}": {
+      "schema": { "$ref": "#/entities/ShadowCharacter" },
+      "description": "Owner-only SHADOW character presets."
+    },
+    "/shadowMemories/{memoryId}": {
+      "schema": { "$ref": "#/entities/ShadowMemory" },
+      "description": "Owner-only SHADOW memory vault."
+    },
+    "/shadowFunctions/{funcId}": {
+      "schema": { "$ref": "#/entities/ShadowFunction" },
+      "description": "Owner-only SHADOW expandable functions."
+    },
+    "/securityEvents/{eventId}": {
+      "schema": { "$ref": "#/entities/SecurityEvent" },
+      "description": "Ten-layer security events and alerts."
+    }
+  }
+}

@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MY MOVIES Download Center – Android Kit, Web App &amp; TV</title>
+    <meta
+      name="description"
+      content="Download MY MOVIES Android + Play Store Build Kit ZIP, install the Web & TV app, or check the latest Android APK release."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#090d16" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="MY MOVIES" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: #090d16;
+        color: #f3f5fa;
+        line-height: 1.6;
+      }
+      .wrap {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 24px 20px 64px;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-bottom: 18px;
+        border-bottom: 1px solid #192235;
+        flex-wrap: wrap;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 800;
+        font-size: 20px;
+        letter-spacing: -0.02em;
+        color: #fff;
+        text-decoration: none;
+      }
+      .brand img {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        object-fit: cover;
+      }
+      .nav-actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 11px 18px;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 14px;
+        text-decoration: none;
+        border: 1px solid transparent;
+        cursor: pointer;
+        min-height: 44px;
+      }
+      .btn-primary {
+        background: #6d5efc;
+        color: #fff;
+      }
+      .btn-primary:hover {
+        background: #5c4deb;
+      }
+      .btn-secondary {
+        background: #131b2c;
+        border-color: #26334d;
+        color: #f3f5fa;
+      }
+      .btn-secondary:hover {
+        background: #1a253d;
+      }
+      .btn-green {
+        background: #1a5c44;
+        border-color: #2ecc91;
+        color: #e9fff6;
+      }
+      .hero {
+        margin-top: 24px;
+        background: #101624;
+        border: 1px solid #1f293d;
+        border-radius: 20px;
+        padding: 28px;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: clamp(24px, 4vw, 34px);
+        line-height: 1.2;
+      }
+      .lead {
+        color: #b7c4de;
+        margin: 0 0 22px;
+        font-size: 15px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+        gap: 16px;
+        margin-top: 20px;
+      }
+      .card {
+        background: #101624;
+        border: 1px solid #1f293d;
+        border-radius: 16px;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 14px;
+      }
+      .card h2 {
+        margin: 0 0 6px;
+        font-size: 17px;
+        color: #fff;
+      }
+      .card p {
+        margin: 0;
+        font-size: 13px;
+        color: #9aa8c4;
+      }
+      .link-box {
+        margin-top: 22px;
+        background: #0c121e;
+        border: 1px solid #243047;
+        border-radius: 14px;
+        padding: 16px;
+      }
+      .link-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 10px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: #090d16;
+        border: 1px solid #1c263b;
+      }
+      .mono {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 12px;
+        color: #cbd5eb;
+        word-break: break-all;
+      }
+      .meta-pill {
+        font-size: 12px;
+        color: #86efac;
+        font-weight: 600;
+      }
+      footer {
+        margin-top: 36px;
+        padding-top: 18px;
+        border-top: 1px solid #192235;
+        font-size: 13px;
+        color: #8f9dbb;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a class="brand" href="/official.html">
+          <img src="/playstore/app-icon-512.jpg" alt="MY MOVIES App Icon" />
+          <span>MY MOVIES</span>
+        </a>
+        <div class="nav-actions">
+          <a class="btn btn-secondary" href="/official.html">Official Website</a>
+          <a class="btn btn-primary" href="/">Open App (OTP Login)</a>
+        </div>
+      </header>
+
+      <section class="hero">
+        <h1>MY MOVIES — Install on Mobile &amp; Watch Movies</h1>
+        <p class="lead">
+          इस ऐप को सीधे अपने मोबाइल फ़ोन की होम स्क्रीन पर बाकी सभी ऐप्स की तरह इंस्टॉल करें और फुल-स्क्रीन में मूवी, एनीमे, हिंदी डब फिल्में व वीडियो देखें। नीचे Android Studio + Play Store बिल्ड किट (ZIP) भी उपलब्ध है।
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+          <button type="button" id="pwa-install-btn" class="btn btn-primary">
+            Install MY MOVIES App on Phone
+          </button>
+          <a class="btn btn-green" href="/">Open App &amp; Watch Movies</a>
+          <a
+            class="btn btn-secondary"
+            href="/api/android-kit/download"
+            download="MY_MOVIES_Android_PlayStore_Kit.zip"
+          >
+            Download Android Kit (ZIP)
+          </a>
+        </div>
+        <p id="install-hint" style="margin: 12px 0 0; font-size: 12px; color: #9aa8c4;"></p>
+      </section>
+
+      <section class="grid" aria-label="Download options">
+        <article class="card">
+          <div>
+            <h2>1. Android Studio &amp; Play Store Kit (ZIP)</h2>
+            <p>
+              Includes complete Kotlin + Jetpack Compose + Android TV Leanback + Media3 ExoPlayer + Firebase OTP + Play Billing source code, GitHub/GitLab/Codemagic cloud APK/AAB pipelines, and Play Store graphics.
+            </p>
+          </div>
+          <a
+            class="btn btn-primary"
+            href="/api/android-kit/download"
+            download="MY_MOVIES_Android_PlayStore_Kit.zip"
+          >
+            Download ZIP Package
+          </a>
+        </article>
+
+        <article class="card">
+          <div>
+            <h2>2. Signed Android APK / Play Store Release</h2>
+            <p id="release-status-text">Checking live Android release version...</p>
+          </div>
+          <div id="release-action-wrap">
+            <a class="btn btn-secondary" href="/api/android-kit/download" download="MY_MOVIES_Android_PlayStore_Kit.zip">
+              Build APK via Included Cloud CI
+            </a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <h2>3. Web &amp; Smart TV Browser App</h2>
+            <p>
+              Works immediately on Android phones, tablets, desktops, and Android TV browsers with Email OTP and Mobile SMS OTP sign-in.
+            </p>
+          </div>
+          <a class="btn btn-green" href="/">Open MY MOVIES Now</a>
+        </article>
+      </section>
+
+      <section class="link-box" aria-label="Direct shareable download links">
+        <div style="font-size: 14px; font-weight: 700; color: #fff;">
+          Direct Shareable Links (सीधे डाउनलोड व ऐप लिंक)
+        </div>
+        <div class="link-row">
+          <div>
+            <div style="font-size: 12px; color: #9aa8c4;">Direct Android Kit ZIP Download Link</div>
+            <div class="mono" id="zip-url-text">/api/android-kit/download</div>
+          </div>
+          <button type="button" class="btn btn-secondary" style="min-height: 36px; padding: 6px 12px; font-size: 12px;" data-copy-target="zip-url-text">
+            Copy Link
+          </button>
+        </div>
+        <div class="link-row">
+          <div>
+            <div style="font-size: 12px; color: #9aa8c4;">Public Download Center Page</div>
+            <div class="mono" id="dl-page-url-text">/download.html</div>
+          </div>
+          <button type="button" class="btn btn-secondary" style="min-height: 36px; padding: 6px 12px; font-size: 12px;" data-copy-target="dl-page-url-text">
+            Copy Link
+          </button>
+        </div>
+        <div class="link-row">
+          <div>
+            <div style="font-size: 12px; color: #9aa8c4;">Live Web &amp; TV App Link</div>
+            <div class="mono" id="app-url-text">/</div>
+          </div>
+          <button type="button" class="btn btn-secondary" style="min-height: 36px; padding: 6px 12px; font-size: 12px;" data-copy-target="app-url-text">
+            Copy Link
+          </button>
+        </div>
+      </section>
+
+      <footer>
+        <span>MY MOVIES · Package ID: com.mymovies.app</span>
+        <span>Support: gursharansingh0989@gmail.com</span>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        var origin = window.location.origin;
+        document.getElementById('zip-url-text').textContent = origin + '/api/android-kit/download';
+        document.getElementById('dl-page-url-text').textContent = origin + '/download.html';
+        document.getElementById('app-url-text').textContent = origin + '/';
+
+        document.querySelectorAll('[data-copy-target]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var targetId = btn.getAttribute('data-copy-target');
+            var text = document.getElementById(targetId).textContent;
+            if (navigator.clipboard && text) {
+              navigator.clipboard.writeText(text).then(function () {
+                var prev = btn.textContent;
+                btn.textContent = 'Copied!';
+                setTimeout(function () { btn.textContent = prev; }, 1600);
+              });
+            }
+          });
+        });
+
+        var deferredPrompt = null;
+        var installBtn = document.getElementById('pwa-install-btn');
+        var installHint = document.getElementById('install-hint');
+        window.addEventListener('beforeinstallprompt', function (e) {
+          e.preventDefault();
+          deferredPrompt = e;
+          installBtn.textContent = 'Install App Now';
+        });
+        installBtn.addEventListener('click', function () {
+          if (deferredPrompt) {
+            deferredPrompt.prompt();
+            deferredPrompt.userChoice.finally(function () { deferredPrompt = null; });
+          } else {
+            installHint.textContent =
+              'To install on Android Chrome: tap the browser 3-dot menu (⋮) -> "Add to Home screen" or "Install app".';
+          }
+        });
+
+        fetch('/api/app/version')
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (data) {
+            var statusEl = document.getElementById('release-status-text');
+            var wrapEl = document.getElementById('release-action-wrap');
+            if (!data) {
+              statusEl.textContent = 'Version v1.0.0 ready in ZIP build kit.';
+              return;
+            }
+            if (data.apkDownloadUrl) {
+              statusEl.innerHTML =
+                '<span class="meta-pill">Release v' + data.latestVersionName + ' (Build ' + data.latestVersionCode + ')</span><br>' +
+                (data.releaseNotes || 'Signed Android APK ready to install.');
+              wrapEl.innerHTML =
+                '<a class="btn btn-green" href="' + data.apkDownloadUrl + '" target="_blank" rel="noopener noreferrer">Download Android APK (v' + data.latestVersionName + ')</a>';
+            } else {
+              statusEl.textContent =
+                'Current version: v' + data.latestVersionName + ' (Build ' + data.latestVersionCode + '). Direct .apk/.aab binary is compiled via Android Studio or the GitHub/GitLab/Codemagic CI workflow inside the ZIP kit (Owner can also attach a hosted APK link in Owner Console).';
+            }
+          })
+          .catch(function () {
+            document.getElementById('release-status-text').textContent =
+              'Download the ZIP kit above and build APK/AAB via Android Studio or Cloud CI.';
+          });
+      })();
+    </script>
+  </body>
+</html>
